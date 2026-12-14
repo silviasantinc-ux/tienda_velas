@@ -41,17 +41,20 @@ export default function Home() {
       {/* ── HERO ─────────────────────────────────────────── */}
       <section className="relative min-h-[80vh] mt-6 flex flex-col bg-[#4F1A2A] overflow-hidden">
 
-        {/* Llamas de fondo — izquierda y derecha */}
-        <div className="absolute left-0 top-0 h-full w-48 flex items-start justify-center z-10">
-          <FlameLines width={180} height={900} amp={36} waves={1.3} gap={20} ph={0} opacity={0.45} />
-        </div>
-        <div className="absolute right-0 top-0 h-full w-48 flex items-start justify-center z-10">
-          <FlameLines width={180} height={900} amp={36} waves={1.3} gap={20} ph={1.6} opacity={0.45} />
+        {/* Halo cálido izquierda — como en la portada Fausta */}
+        <div
+          className="absolute inset-0 z-10 pointer-events-none"
+          style={{ background: 'radial-gradient(ellipse 55% 80% at 8% 50%, rgba(251,132,102,0.22) 0%, transparent 68%)' }}
+        />
+
+        {/* Llamas — solo izquierda */}
+        <div className="absolute left-0 top-0 h-full w-48 flex items-start justify-center z-20">
+          <FlameLines width={180} height={900} amp={36} waves={1.3} gap={20} ph={0} opacity={0.6} />
         </div>
 
         {new Date() < new Date('2026-04-24T00:00:00') ? (
           <>
-            <Image src="/sant_jordi_02.jpg" alt="Sant Jordi" fill className="object-cover opacity-60" priority />
+            <Image src="/sant_jordi_02.jpg" alt="Sant Jordi" fill className="object-cover opacity-55" priority />
             <div className="absolute inset-0 bg-gradient-to-t from-[#4F1A2A]/80 via-[#4F1A2A]/30 to-transparent" />
           </>
         ) : new Date() < new Date('2026-05-04T00:00:00') ? (
@@ -61,24 +64,24 @@ export default function Home() {
               src="https://sesuurpjtjcegcqupetq.supabase.co/storage/v1/object/public/productos/dia_de_la_madre.mp4"
               autoPlay loop muted playsInline
               onCanPlay={() => { if (videoRef.current) videoRef.current.playbackRate = 0.5 }}
-              className="absolute inset-0 w-full h-full object-cover opacity-70"
+              className="absolute inset-0 w-full h-full object-cover opacity-65"
             />
             <div className="absolute inset-0 bg-[#4F1A2A]/20" />
           </>
         ) : (
           <>
-            <Image src="/todas_las_velas.jpg" alt="Llum & Glow" fill className="object-cover opacity-60" priority />
+            <Image src="/todas_las_velas.jpg" alt="Llum & Glow" fill className="object-cover opacity-55" priority />
             <div className="absolute inset-0 bg-gradient-to-t from-[#4F1A2A]/80 via-[#4F1A2A]/30 to-transparent" />
           </>
         )}
 
         {/* Contador */}
-        <div className="relative z-20 bg-[#4F1A2A]/60 backdrop-blur-sm">
+        <div className="relative z-30 bg-[#4F1A2A]/60 backdrop-blur-sm">
           <ContadorEvento />
         </div>
 
         {/* Texto hero */}
-        <div className="relative z-20 flex-1 flex items-center justify-center text-center text-[#F6ECE3] px-6">
+        <div className="relative z-30 flex-1 flex items-center justify-center text-center text-[#F6ECE3] px-6">
           <div className="max-w-2xl mx-auto">
             <h1 className="font-['Bagel_Fat_One'] text-4xl md:text-6xl leading-tight mb-4 md:whitespace-nowrap">
               {th.heroTitulo}
@@ -98,7 +101,7 @@ export default function Home() {
         {/* Chevron */}
         <button
           onClick={() => window.scrollBy({ top: window.innerHeight, behavior: 'smooth' })}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce text-[#FB8466] drop-shadow-lg cursor-pointer"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 animate-bounce text-[#FB8466] drop-shadow-lg cursor-pointer"
           aria-label="Scroll down"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -110,12 +113,9 @@ export default function Home() {
       {/* ── MÁS VENDIDOS + NUEVAS ────────────────────────── */}
       <section className="relative max-w-7xl mx-auto px-6 py-16 overflow-hidden">
 
-        {/* Llamas laterales — muy sutiles */}
+        {/* Llamas — solo izquierda, muy sutiles */}
         <div className="absolute left-0 top-0 h-full w-24 flex items-center justify-center pointer-events-none">
-          <FlameLines width={80} height={700} n={2} amp={14} waves={1.4} gap={12} ph={0.8} opacity={0.18} />
-        </div>
-        <div className="absolute right-0 top-0 h-full w-24 flex items-center justify-center pointer-events-none">
-          <FlameLines width={80} height={700} n={2} amp={14} waves={1.4} gap={12} ph={2.4} opacity={0.18} />
+          <FlameLines width={80} height={700} n={2} amp={14} waves={1.4} gap={12} ph={0.8} opacity={0.2} />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -161,8 +161,13 @@ export default function Home() {
 
       {/* ── BANNER CENTRAL ───────────────────────────────── */}
       <section className="mt-2 mb-16 bg-[#6a2a3c] py-14 px-6 text-center relative overflow-hidden">
-        <div className="absolute left-1/2 -translate-x-1/2 top-0 pointer-events-none opacity-20">
-          <FlameLines width={400} height={260} n={5} amp={22} waves={1.2} gap={70} ph={0} opacity={1} />
+        {/* Halo + llamas izquierda en el banner */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: 'radial-gradient(ellipse 40% 90% at 6% 50%, rgba(251,132,102,0.15) 0%, transparent 65%)' }}
+        />
+        <div className="absolute left-0 top-0 h-full w-20 flex items-start justify-center pointer-events-none">
+          <FlameLines width={70} height={280} n={2} amp={12} waves={1.3} gap={10} ph={1.2} opacity={0.3} />
         </div>
         <div className="relative z-10">
           <p className="text-[10px] uppercase tracking-[0.3em] text-[#FB8466] mb-4">{th.nuestraPromesa}</p>
@@ -192,9 +197,13 @@ export default function Home() {
           />
         </div>
         <div className="bg-[#3d0f1c] text-[#F6ECE3] flex items-center justify-center px-10 md:px-16 py-16 relative overflow-hidden">
-          {/* Llama decorativa */}
-          <div className="absolute right-4 top-0 h-full flex items-start pointer-events-none">
-            <FlameLines width={60} height={500} n={2} amp={10} waves={1.5} gap={10} ph={1.0} opacity={0.3} />
+          {/* Halo + llama izquierda del panel */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: 'radial-gradient(ellipse 50% 70% at 5% 45%, rgba(251,132,102,0.18) 0%, transparent 65%)' }}
+          />
+          <div className="absolute left-0 top-0 h-full w-16 flex items-start justify-center pointer-events-none">
+            <FlameLines width={60} height={500} n={2} amp={10} waves={1.5} gap={10} ph={1.0} opacity={0.4} />
           </div>
           <div className="max-w-sm relative z-10">
             <p className="text-[10px] uppercase tracking-[0.3em] text-[#FB8466] mb-5">{th.elOrigen}</p>

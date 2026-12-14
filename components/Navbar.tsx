@@ -56,7 +56,6 @@ export default function Navbar() {
     closeTimer.current = setTimeout(() => setCarritoAbierto(false), 180)
   }
 
-  // Cargar productos y sinónimos cuando se abre la búsqueda (una sola vez)
   useEffect(() => {
     if (!busquedaAbierta || productosRef.current.length > 0) return
     Promise.all([
@@ -68,7 +67,6 @@ export default function Navbar() {
     })
   }, [busquedaAbierta])
 
-  // Búsqueda con debounce
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current)
     if (termino.trim().length < 2) { setSugerencias([]); return }
@@ -102,35 +100,33 @@ export default function Navbar() {
     <div className="flex items-center gap-1 text-[10px] uppercase tracking-widest font-medium">
       <button
         onClick={() => setIdioma('es')}
-        className={idioma === 'es' ? 'text-[#1b1b1b]' : 'text-[#bbb] hover:text-[#767676] transition-colors'}
+        className={idioma === 'es' ? 'text-[#F6ECE3]' : 'text-[#E8B4A2]/50 hover:text-[#E8B4A2] transition-colors'}
       >ES</button>
-      <span className="text-[#e0ddd8]">|</span>
+      <span className="text-[#6a2a3c]">|</span>
       <button
         onClick={() => setIdioma('ca')}
-        className={idioma === 'ca' ? 'text-[#1b1b1b]' : 'text-[#bbb] hover:text-[#767676] transition-colors'}
+        className={idioma === 'ca' ? 'text-[#F6ECE3]' : 'text-[#E8B4A2]/50 hover:text-[#E8B4A2] transition-colors'}
       >CA</button>
     </div>
   )
 
   const carritoIcono = (
     <div className="relative" onMouseEnter={abrirCarrito} onMouseLeave={cerrarCarrito}>
-      {/* Desktop: Link que navega al carrito */}
-      <Link href="/carrito" className="relative hidden md:block hover:text-[#7d5d24] transition-colors">
+      <Link href="/carrito" className="relative hidden md:block hover:text-[#FB8466] transition-colors">
         <ShoppingBag className="w-5 h-5" />
         {totalItems > 0 && (
-          <span className="absolute -top-2 -right-2 bg-[#dcbcbc] text-[#1b1b1b] text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold">
+          <span className="absolute -top-2 -right-2 bg-[#FB8466] text-[#4F1A2A] text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold">
             {totalItems}
           </span>
         )}
       </Link>
-      {/* Móvil: botón que abre/cierra el dropdown */}
       <button
         onClick={() => setCarritoAbierto(!carritoAbierto)}
-        className="relative md:hidden hover:text-[#7d5d24] transition-colors"
+        className="relative md:hidden hover:text-[#FB8466] transition-colors"
       >
         <ShoppingBag className="w-5 h-5" />
         {totalItems > 0 && (
-          <span className="absolute -top-2 -right-2 bg-[#dcbcbc] text-[#1b1b1b] text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold">
+          <span className="absolute -top-2 -right-2 bg-[#FB8466] text-[#4F1A2A] text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold">
             {totalItems}
           </span>
         )}
@@ -145,39 +141,39 @@ export default function Navbar() {
   )
 
   return (
-    <nav className="bg-[#f6f4f1] border-b border-[#e0ddd8] sticky top-0 z-50">
+    <nav className="bg-[#4F1A2A] border-b border-[#6a2a3c] sticky top-0 z-50">
 
       {/* ── Desktop ── */}
       <div className="hidden md:flex max-w-7xl mx-auto px-6 py-2 items-center justify-between min-h-[104px]">
-        <div className="flex items-center gap-8 text-[11px] uppercase tracking-widest font-medium">
-          <Link href="/" className="text-[#1b1b1b] hover:text-[#7d5d24] transition-colors" aria-label="Inicio"><Home className="w-4 h-4" /></Link>
-          <Link href="/tienda" className="text-[#1b1b1b] hover:text-[#7d5d24] transition-colors">{t.nav.tienda}</Link>
-          <Link href="/nosotros" className="text-[#1b1b1b] hover:text-[#7d5d24] transition-colors">{t.nav.elOrigen}</Link>
+        <div className="flex items-center gap-8 text-[11px] uppercase tracking-widest font-medium text-[#F6ECE3]">
+          <Link href="/" className="hover:text-[#FB8466] transition-colors" aria-label="Inicio"><Home className="w-4 h-4" /></Link>
+          <Link href="/tienda" className="hover:text-[#FB8466] transition-colors">{t.nav.tienda}</Link>
+          <Link href="/nosotros" className="hover:text-[#FB8466] transition-colors">{t.nav.elOrigen}</Link>
         </div>
 
         <Link href="/" className="absolute left-1/2 -translate-x-1/2" aria-label="llum & glow — inicio">
-          <LogoLlumGlow height={72} />
+          <LogoLlumGlow height={72} variant="light" />
         </Link>
 
-        <div className="flex items-center gap-5 text-[#1b1b1b]">
+        <div className="flex items-center gap-5 text-[#F6ECE3]">
           {selectorIdioma}
-          <button onClick={abrirBusqueda} className="hover:text-[#7d5d24] transition-colors"><Search className="w-5 h-5" /></button>
+          <button onClick={abrirBusqueda} className="hover:text-[#FB8466] transition-colors"><Search className="w-5 h-5" /></button>
           {usuario && (
             <div className="relative"
               onMouseEnter={() => { if (userTimer.current) clearTimeout(userTimer.current); setUsuarioMenuAbierto(true) }}
               onMouseLeave={() => { userTimer.current = setTimeout(() => setUsuarioMenuAbierto(false), 180) }}
             >
-              <button className="relative hover:text-[#7d5d24] transition-colors flex items-center gap-1.5">
+              <button className="relative hover:text-[#FB8466] transition-colors flex items-center gap-1.5">
                 <User className="w-5 h-5" />
-                <span className="text-[10px] uppercase tracking-widest text-[#7d5d24] max-w-[140px] truncate hidden md:inline">
+                <span className="text-[10px] uppercase tracking-widest text-[#FB8466] max-w-[140px] truncate hidden md:inline">
                   {usuario.split(' ')[0]}
                 </span>
               </button>
               {usuarioMenuAbierto && (
-                <div className="absolute right-0 top-full w-48 bg-[#f6f4f1] border border-[#e0ddd8] shadow-xl z-50 py-3">
-                  <p className="px-4 pb-2 text-[10px] uppercase tracking-widest text-[#7d5d24] border-b border-[#e0ddd8] mb-2 truncate">{usuario}</p>
+                <div className="absolute right-0 top-full w-48 bg-[#3d0f1c] border border-[#6a2a3c] shadow-xl z-50 py-3">
+                  <p className="px-4 pb-2 text-[10px] uppercase tracking-widest text-[#FB8466] border-b border-[#6a2a3c] mb-2 truncate">{usuario}</p>
                   <button onClick={() => { supabase.auth.signOut(); setUsuarioMenuAbierto(false) }}
-                    className="w-full text-left px-4 py-2 text-[11px] uppercase tracking-widest text-[#666] hover:text-[#b97979] transition-colors">
+                    className="w-full text-left px-4 py-2 text-[11px] uppercase tracking-widest text-[#E8B4A2] hover:text-[#FB8466] transition-colors">
                     {idioma === 'ca' ? 'Tancar sessió' : 'Cerrar sesión'}
                   </button>
                 </div>
@@ -191,27 +187,27 @@ export default function Navbar() {
       {/* ── Mobile ── */}
       <div className="md:hidden max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between py-4">
-          <div className="flex items-center gap-4 text-[11px] uppercase tracking-widest font-medium text-[#1b1b1b]">
-            <Link href="/" className="hover:text-[#7d5d24] transition-colors" aria-label="Inicio"><Home className="w-4 h-4" /></Link>
-            <Link href="/tienda" className="hover:text-[#7d5d24] transition-colors">{t.nav.tienda}</Link>
-            <Link href="/nosotros" className="hover:text-[#7d5d24] transition-colors">{t.nav.elOrigen}</Link>
+          <div className="flex items-center gap-4 text-[11px] uppercase tracking-widest font-medium text-[#F6ECE3]">
+            <Link href="/" className="hover:text-[#FB8466] transition-colors" aria-label="Inicio"><Home className="w-4 h-4" /></Link>
+            <Link href="/tienda" className="hover:text-[#FB8466] transition-colors">{t.nav.tienda}</Link>
+            <Link href="/nosotros" className="hover:text-[#FB8466] transition-colors">{t.nav.elOrigen}</Link>
           </div>
-          <div className="flex items-center gap-4 text-[#1b1b1b]">
+          <div className="flex items-center gap-4 text-[#F6ECE3]">
             {selectorIdioma}
-            <button onClick={abrirBusqueda} className="hover:text-[#7d5d24] transition-colors"><Search className="w-5 h-5" /></button>
+            <button onClick={abrirBusqueda} className="hover:text-[#FB8466] transition-colors"><Search className="w-5 h-5" /></button>
             {usuario && (
               <div className="relative">
-                <button onClick={() => setUsuarioMenuAbierto(!usuarioMenuAbierto)} className="relative hover:text-[#7d5d24] transition-colors">
+                <button onClick={() => setUsuarioMenuAbierto(!usuarioMenuAbierto)} className="relative hover:text-[#FB8466] transition-colors">
                   <User className="w-5 h-5" />
-                  <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#7d5d24]" />
+                  <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#FB8466]" />
                 </button>
                 {usuarioMenuAbierto && (
                   <>
                     <div className="fixed inset-0 z-40" onClick={() => setUsuarioMenuAbierto(false)} />
-                    <div className="absolute right-0 top-full w-48 bg-[#f6f4f1] border border-[#e0ddd8] shadow-xl z-50 py-3">
-                      <p className="px-4 pb-2 text-[10px] uppercase tracking-widest text-[#7d5d24] border-b border-[#e0ddd8] mb-2 truncate">{usuario}</p>
+                    <div className="absolute right-0 top-full w-48 bg-[#3d0f1c] border border-[#6a2a3c] shadow-xl z-50 py-3">
+                      <p className="px-4 pb-2 text-[10px] uppercase tracking-widest text-[#FB8466] border-b border-[#6a2a3c] mb-2 truncate">{usuario}</p>
                       <button onClick={() => { supabase.auth.signOut(); setUsuarioMenuAbierto(false) }}
-                        className="w-full text-left px-4 py-2 text-[11px] uppercase tracking-widest text-[#666] hover:text-[#b97979] transition-colors">
+                        className="w-full text-left px-4 py-2 text-[11px] uppercase tracking-widest text-[#E8B4A2] hover:text-[#FB8466] transition-colors">
                         {idioma === 'ca' ? 'Tancar sessió' : 'Cerrar sesión'}
                       </button>
                     </div>
@@ -224,17 +220,17 @@ export default function Navbar() {
         </div>
         <div className="flex justify-center pb-3">
           <Link href="/" aria-label="llum & glow — inicio">
-            <LogoLlumGlow height={56} />
+            <LogoLlumGlow height={56} variant="light" />
           </Link>
         </div>
       </div>
 
       {/* ── Barra de búsqueda desplegable ── */}
       {busquedaAbierta && (
-        <div className="border-t border-[#e0ddd8] bg-[#f6f4f1] px-6 py-3">
+        <div className="border-t border-[#6a2a3c] bg-[#3d0f1c] px-6 py-3">
           <div className="max-w-7xl mx-auto">
             <div className="flex items-center gap-3">
-              <Search className="w-4 h-4 text-[#767676] flex-shrink-0" />
+              <Search className="w-4 h-4 text-[#E8B4A2] flex-shrink-0" />
               <input
                 autoFocus
                 type="text"
@@ -243,27 +239,26 @@ export default function Navbar() {
                 onKeyDown={(e) => { if (e.key === 'Enter') buscar(); if (e.key === 'Escape') cerrarBusqueda() }}
                 onBlur={() => { blurTimer.current = setTimeout(() => cerrarBusqueda(), 200) }}
                 placeholder={t.nav.buscarPlaceholder}
-                className="flex-1 bg-transparent text-sm text-[#1b1b1b] placeholder-[#aaa] outline-none"
+                className="flex-1 bg-transparent text-sm text-[#F6ECE3] placeholder-[#E8B4A2]/50 outline-none"
               />
               <button
                 onMouseDown={() => { if (blurTimer.current) clearTimeout(blurTimer.current) }}
                 onClick={buscar}
-                className="text-[10px] uppercase tracking-widest text-[#7d5d24] font-medium hover:text-[#1b1b1b] transition-colors flex-shrink-0"
+                className="text-[10px] uppercase tracking-widest text-[#FB8466] font-medium hover:text-[#F6ECE3] transition-colors flex-shrink-0"
               >
                 {t.nav.buscar}
               </button>
               <button
                 onMouseDown={() => { if (blurTimer.current) clearTimeout(blurTimer.current) }}
                 onClick={cerrarBusqueda}
-                className="text-[#767676] hover:text-[#1b1b1b] transition-colors flex-shrink-0"
+                className="text-[#E8B4A2] hover:text-[#F6ECE3] transition-colors flex-shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Sugerencias autocomplete */}
             {sugerencias.length > 0 && (
-              <div className="mt-2 border border-[#e0ddd8] bg-white shadow-lg">
+              <div className="mt-2 border border-[#6a2a3c] bg-[#3d0f1c] shadow-lg">
                 {sugerencias.map((p) => {
                   const nombre = idioma === 'ca' ? (p.nombre_ca ?? p.nombre) : p.nombre
                   return (
@@ -272,13 +267,13 @@ export default function Navbar() {
                       href={`/producto/${p.id}`}
                       onMouseDown={() => { if (blurTimer.current) clearTimeout(blurTimer.current) }}
                       onClick={cerrarBusqueda}
-                      className="flex items-center gap-3 px-4 py-3 hover:bg-[#f6f4f1] transition-colors border-b border-[#f0ede8] last:border-0"
+                      className="flex items-center gap-3 px-4 py-3 hover:bg-[#4F1A2A] transition-colors border-b border-[#6a2a3c] last:border-0"
                     >
-                      <div className="relative w-10 h-10 flex-shrink-0 overflow-hidden bg-[#ece9e4]">
+                      <div className="relative w-10 h-10 flex-shrink-0 overflow-hidden bg-[#6a2a3c]">
                         <Image src={p.imagen_url} alt={nombre} fill className="object-cover" sizes="40px" />
                       </div>
-                      <p className="flex-1 text-sm text-[#1b1b1b] truncate">{nombre}</p>
-                      <p className="text-sm text-[#7d5d24] flex-shrink-0 font-medium">
+                      <p className="flex-1 text-sm text-[#F6ECE3] truncate">{nombre}</p>
+                      <p className="text-sm text-[#FB8466] flex-shrink-0 font-medium">
                         {p.precio.toFixed(2).replace('.', ',')} €
                       </p>
                     </Link>
@@ -287,7 +282,7 @@ export default function Navbar() {
                 <button
                   onMouseDown={() => { if (blurTimer.current) clearTimeout(blurTimer.current) }}
                   onClick={buscar}
-                  className="w-full py-2.5 text-[10px] uppercase tracking-widest text-[#767676] hover:text-[#1b1b1b] transition-colors border-t border-[#e0ddd8]"
+                  className="w-full py-2.5 text-[10px] uppercase tracking-widest text-[#E8B4A2] hover:text-[#F6ECE3] transition-colors border-t border-[#6a2a3c]"
                 >
                   {idioma === 'ca' ? 'Veure tots els resultats →' : 'Ver todos los resultados →'}
                 </button>
