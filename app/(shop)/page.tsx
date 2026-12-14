@@ -35,9 +35,9 @@ export default function Home() {
   }, [])
 
   return (
-    <div>
+    <div style={{ fontFamily: "'Figtree', 'Jost', sans-serif" }}>
       {/* ── HERO ─────────────────────────────────────────── */}
-      <section className="relative min-h-[80vh] mt-6 flex flex-col bg-[#1b1b1b]">
+      <section className="relative min-h-[80vh] mt-6 flex flex-col bg-[#4F1A2A]">
         {new Date() < new Date('2026-04-24T00:00:00') ? (
           <>
             <Image
@@ -47,7 +47,7 @@ export default function Home() {
               className="object-cover opacity-85"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#3d0a0a]/60 via-[#7d1a2a]/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#4F1A2A]/70 via-[#4F1A2A]/20 to-transparent" />
           </>
         ) : new Date() < new Date('2026-05-04T00:00:00') ? (
           <>
@@ -58,7 +58,7 @@ export default function Home() {
               onCanPlay={() => { if (videoRef.current) videoRef.current.playbackRate = 0.5 }}
               className="absolute inset-0 w-full h-full object-cover opacity-90"
             />
-            <div className="absolute inset-0 bg-[#1b1b1b]/10" />
+            <div className="absolute inset-0 bg-[#4F1A2A]/10" />
           </>
         ) : (
           <>
@@ -69,27 +69,27 @@ export default function Home() {
               className="object-cover opacity-85"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1b1b1b]/60 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#4F1A2A]/70 via-transparent to-transparent" />
           </>
         )}
 
         {/* Contador — arriba del hero */}
-        <div className="relative z-10 bg-[#1b1b1b]/50 backdrop-blur-sm">
+        <div className="relative z-10 bg-[#4F1A2A]/60 backdrop-blur-sm">
           <ContadorEvento />
         </div>
 
         {/* Texto hero — ocupa el espacio restante, centrado */}
-        <div className="relative z-10 flex-1 flex items-center justify-center text-center text-[#f6f4f1] px-6">
+        <div className="relative z-10 flex-1 flex items-center justify-center text-center text-[#F6ECE3] px-6">
           <div className="max-w-2xl mx-auto">
-            <h1 className="font-['EB_Garamond'] text-4xl md:text-6xl italic leading-tight mb-4 md:whitespace-nowrap">
+            <h1 className="font-['Bagel_Fat_One'] text-4xl md:text-6xl leading-tight mb-4 md:whitespace-nowrap">
               {th.heroTitulo}
             </h1>
-            <p className="text-[#f6f4f1] text-sm leading-relaxed mb-6 max-w-md mx-auto">
+            <p className="text-[#F6ECE3] text-sm leading-relaxed mb-6 max-w-md mx-auto">
               {th.heroTexto}
             </p>
             <Link
               href="/colecciones"
-              className="inline-block bg-[#f6f4f1] text-[#1b1b1b] hover:bg-[#dcbcbc] text-[11px] uppercase tracking-widest font-medium px-12 py-4 transition-all duration-300"
+              className="inline-block bg-[#F6ECE3] text-[#4F1A2A] hover:bg-[#E8B4A2] text-[11px] uppercase tracking-widest font-medium px-12 py-4 transition-all duration-300"
             >
               {th.descubrir}
             </Link>
@@ -99,7 +99,7 @@ export default function Home() {
         {/* Chevron scroll */}
         <button
           onClick={() => window.scrollBy({ top: window.innerHeight, behavior: 'smooth' })}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce text-[#f6f4f1] drop-shadow-lg cursor-pointer"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce text-[#F6ECE3] drop-shadow-lg cursor-pointer"
           aria-label="Scroll down"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -116,10 +116,10 @@ export default function Home() {
           <div>
             <div className="flex items-end justify-between mb-10">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.3em] text-[#7d5d24] mb-2">{th.losFavoritos}</p>
-                <h2 className="font-['EB_Garamond'] text-4xl italic text-[#1b1b1b]">{th.masVendidos}</h2>
+                <p className="text-[10px] uppercase tracking-[0.3em] text-[#C59A6D] mb-2">{th.losFavoritos}</p>
+                <h2 className="font-['Bagel_Fat_One'] text-4xl text-[#4F1A2A]">{th.masVendidos}</h2>
               </div>
-              <Link href="/tienda" className="text-[11px] uppercase tracking-widest text-[#1b1b1b] border-b border-[#1b1b1b] pb-0.5 hover:text-[#7d5d24] hover:border-[#7d5d24] transition-colors hidden md:block">
+              <Link href="/tienda" className="text-[11px] uppercase tracking-widest text-[#4F1A2A] border-b border-[#4F1A2A] pb-0.5 hover:text-[#FB8466] hover:border-[#FB8466] transition-colors hidden md:block">
                 {th.verTodos}
               </Link>
             </div>
@@ -134,13 +134,13 @@ export default function Home() {
           <div>
             <div className="flex items-end justify-between mb-10">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.3em] text-[#7d5d24] mb-2">{th.recienLlegadas}</p>
-                <h2 className="font-['EB_Garamond'] text-4xl italic text-[#1b1b1b]">{th.nuevasIncorporaciones}</h2>
+                <p className="text-[10px] uppercase tracking-[0.3em] text-[#C59A6D] mb-2">{th.recienLlegadas}</p>
+                <h2 className="font-['Bagel_Fat_One'] text-4xl text-[#4F1A2A]">{th.nuevasIncorporaciones}</h2>
               </div>
-              <Link href="/tienda" className="text-[11px] uppercase tracking-widest text-[#1b1b1b] border-b border-[#1b1b1b] pb-0.5 hover:text-[#7d5d24] hover:border-[#7d5d24] transition-colors hidden md:block">
+              <Link href="/tienda" className="text-[11px] uppercase tracking-widest text-[#4F1A2A] border-b border-[#4F1A2A] pb-0.5 hover:text-[#FB8466] hover:border-[#FB8466] transition-colors hidden md:block">
                 {th.verTodas}
-          </Link>
-        </div>
+              </Link>
+            </div>
             <div className="grid grid-cols-2 gap-x-6 gap-y-10">
               {nuevos.slice(0, 2).map((p) => (
                 <TarjetaProducto key={p.id} producto={p} tieneVariantes={productosConVariantes.has(p.id)} />
@@ -152,16 +152,16 @@ export default function Home() {
       </section>
 
       {/* ── BANNER CENTRAL ───────────────────────────────── */}
-      <section className="mt-2 mb-16 bg-[#ece9e4] py-14 px-6 text-center">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-[#7d5d24] mb-4">{th.nuestraPromesa}</p>
-        <h2 className="font-['EB_Garamond'] text-4xl md:text-5xl italic text-[#1b1b1b] max-w-2xl mx-auto leading-tight mb-12">
+      <section className="mt-2 mb-16 bg-[#EEDDD3] py-14 px-6 text-center">
+        <p className="text-[10px] uppercase tracking-[0.3em] text-[#C59A6D] mb-4">{th.nuestraPromesa}</p>
+        <h2 className="font-['Bagel_Fat_One'] text-4xl md:text-5xl text-[#4F1A2A] max-w-2xl mx-auto leading-tight mb-12">
           {th.ingredientesPuros}
         </h2>
         <div className="flex flex-col md:flex-row justify-center gap-12 md:gap-20">
           {th.stats.map(({ valor, etiqueta }) => (
             <div key={etiqueta} className="text-center">
-              <p className="font-['EB_Garamond'] text-4xl italic text-[#1b1b1b] mb-1">{valor}</p>
-              <p className="text-[10px] uppercase tracking-widest text-[#7d5d24]">{etiqueta}</p>
+              <p className="font-['Bagel_Fat_One'] text-4xl text-[#4F1A2A] mb-1">{valor}</p>
+              <p className="text-[10px] uppercase tracking-widest text-[#C59A6D]">{etiqueta}</p>
             </div>
           ))}
         </div>
@@ -169,7 +169,7 @@ export default function Home() {
 
       {/* ── HISTORIA DE MARCA ────────────────────────────── */}
       <section className="mt-16 grid grid-cols-1 md:grid-cols-2">
-        <div className="relative h-80 md:h-auto min-h-[400px] bg-[#ece9e4]">
+        <div className="relative h-80 md:h-auto min-h-[400px] bg-[#EEDDD3]">
           <Image
             src="https://upload.wikimedia.org/wikipedia/commons/0/01/Scented_candle_candlelight.jpg"
             alt="Taller artesanal llum & glow"
@@ -178,21 +178,21 @@ export default function Home() {
             sizes="(max-width: 768px) 100vw, 50vw"
           />
         </div>
-        <div className="bg-[#1b1b1b] text-[#f6f4f1] flex items-center justify-center px-10 md:px-16 py-16">
+        <div className="bg-[#4F1A2A] text-[#F6ECE3] flex items-center justify-center px-10 md:px-16 py-16">
           <div className="max-w-sm">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#dcbcbc] mb-5">{th.elOrigen}</p>
-            <h2 className="font-serif text-4xl italic leading-tight mb-6">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#E8B4A2] mb-5">{th.elOrigen}</p>
+            <h2 className="font-['Bagel_Fat_One'] text-4xl leading-tight mb-6">
               {th.historiaSubtitulo}
             </h2>
-            <p className="text-[#767676] text-sm leading-relaxed mb-5">
+            <p className="text-[#d4a89a] text-sm leading-relaxed mb-5">
               {th.historiaPar1}
             </p>
-            <p className="text-[#767676] text-sm leading-relaxed mb-8">
+            <p className="text-[#d4a89a] text-sm leading-relaxed mb-8">
               {th.historiaPar2}
             </p>
             <Link
               href="/nosotros"
-              className="text-[11px] uppercase tracking-widest text-[#f6f4f1] border-b border-[#f6f4f1] pb-0.5 hover:text-[#dcbcbc] hover:border-[#dcbcbc] transition-colors"
+              className="text-[11px] uppercase tracking-widest text-[#F6ECE3] border-b border-[#F6ECE3] pb-0.5 hover:text-[#FB8466] hover:border-[#FB8466] transition-colors"
             >
               {th.leerHistoria}
             </Link>
